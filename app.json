@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "Monova Saved UI",
+    "slug": "monova-saved-ui",
+    "version": "1.0.0",
+    "scheme": "monova",
+    "platforms": ["ios", "android", "web"],
+    "orientation": "portrait",
+    "backgroundColor": "#F7F3EF",
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
