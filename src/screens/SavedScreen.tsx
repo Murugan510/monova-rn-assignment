@@ -37,7 +37,7 @@ export default function SavedScreen() {
   const cardWidth = winW - CONTENT_PADDING * 2;
   const sectionHeight = Math.max(260, Math.min(420, Math.round(cardWidth * 0.72)));
   const { collections, initialized, init, removeCollection } = useSaved();
-  useEffect(() => { init(); }, []);
+  useEffect(() => { init(); }, [init]);
   const { chips, selected, toggle, addChip, isSelected } = useCategories();
   const [showAdd, setShowAdd] = useState(false);
 

@@ -43,7 +43,9 @@ export async function fetchCategoryImages(
         const json = await res.json();
         return (json.results || []).map((r: any) => ({ id: r.id, url: r.urls.small_s3 || r.urls.small }));
       }
-    } catch {}
+    } catch (err) {
+      console.warn('Unsplash fetch failed, falling back to LoremFlickr/Picsum', err);
+    }
   }
 
   // 2) Fallback to LoremFlickr keyworded URLs (no key; category-aware but random)
@@ -55,7 +57,9 @@ export async function fetchCategoryImages(
       imgs.push({ id: seed, url });
     }
     return imgs;
-  } catch {}
+  } catch (err) {
+    console.warn('LoremFlickr generation failed, using Picsum curated IDs', err);
+  }
 
   // 3) Last resort: curated Picsum IDs per category
   const ids = PICSUM_FALLBACK[category];

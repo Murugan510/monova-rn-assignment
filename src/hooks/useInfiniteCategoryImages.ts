@@ -32,7 +32,7 @@ export function useInfiniteCategoryImages(category: CatalogCategory, opts: Opts 
     setPage(0);
     setInitialLoading(true);
     loadNext();
-  }, [category]);
+  }, [category, loadNext]);
 
   const onEndReached = () => {
     if (!loadingMore && !initialLoading) {

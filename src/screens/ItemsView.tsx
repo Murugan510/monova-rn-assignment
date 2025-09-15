@@ -18,7 +18,7 @@ export default function ItemsView({ header }: { header?: React.ReactElement }) {
   const [openGroup, setOpenGroup] = useState<FilterGroup | null>(null);
   const [selected, setSelected] = useState<{ [K in FilterGroup]?: Set<string> }>({});
   const { items: savedItems, initialized, init, removeItem } = useSaved();
-  React.useEffect(() => { init(); }, []);
+  React.useEffect(() => { init(); }, [init]);
 
   const itemsWithPics = useMemo<Item[]>(() => savedItems, [savedItems]);
   const results = useMemo(() => filterItems(itemsWithPics, selected), [itemsWithPics, selected]);
@@ -63,7 +63,7 @@ export default function ItemsView({ header }: { header?: React.ReactElement }) {
           data={skeletons as any}
           keyExtractor={(it: any) => it.id}
           estimatedItemSize={260}
-          renderItem={() => <View style={[styles.skeletonCard]} />}
+          renderItem={() => <View style={styles.skeletonCard} />}
         />
       </View>
     );

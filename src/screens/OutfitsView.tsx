@@ -12,7 +12,7 @@ export default function OutfitsView({ header }: { header?: React.ReactElement })
   const itemHeight = Math.max(260, Math.min(420, Math.round(cardWidth * 0.72)));
 
   const { outfits, initialized, init, removeOutfit } = useSaved();
-  React.useEffect(() => { init(); }, []);
+  React.useEffect(() => { init(); }, [init]);
 
   if (!initialized) {
     const skeletons = Array.from({ length: 6 }, (_, i) => ({ id: `sk-${i}` }));

@@ -39,7 +39,7 @@ export function useInfinitePicsum(opts: Opts = {}) {
       setInitialLoading(false);
       setLoadingMore(false);
     }
-  }, [hasMore, page, pageSize, imageSize]);
+  }, [hasMore, page, pageSize, imageSize, map]);
 
   const refresh = useCallback(async () => {
     setItems([]);
