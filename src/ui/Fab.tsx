@@ -32,5 +32,5 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 2 },
     elevation: 3,
   },
-  text: { fontSize: 22 },
+  // text style unused (Icon used instead)
 });

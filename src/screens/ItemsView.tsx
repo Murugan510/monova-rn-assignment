@@ -146,7 +146,7 @@ function SkeletonGrid() {
 }
 
 function Skeleton() {
-  return <View style={[styles.skeletonCard]} />;
+  return <View style={styles.skeletonCard} />;
 }
 
 function filterItems(list: Item[], selected: { [K in FilterGroup]?: Set<string> }) {
@@ -171,9 +171,6 @@ function filterItems(list: Item[], selected: { [K in FilterGroup]?: Set<string> 
 }
 
 const styles = StyleSheet.create({
-  groupRow: { },
-  pillsRow: { },
-  optionsRow: { },
   emptyWrap: { alignItems: 'center', paddingVertical: 48 },
   emptyTitle: { fontSize: 18, fontWeight: '700', color: '#2c2c2c' },
   emptySub: { fontSize: 14, color: '#6b6b6b', marginTop: 6 },
