@@ -139,8 +139,4 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   tabBar: { marginBottom: 12 },
-  chipsRow: { gap: 10, paddingVertical: 8 },
-  placeholderWrap: { alignItems: 'center', paddingVertical: 48 },
-  placeholderTitle: { fontSize: 18, fontWeight: '700', color: '#2c2c2c' },
-  placeholderSub: { fontSize: 14, color: '#6b6b6b', marginTop: 6 },
 });

@@ -17,8 +17,8 @@ export function useInfinitePicsum(opts: Opts = {}) {
   const [hasMore, setHasMore] = useState(true);
   const inFlight = useRef(false);
 
-  const map = (arr: PicsumApiImage[]) =>
-    arr.map((im) => ({ id: im.id, url: buildPicsumUrl(im.id, imageSize, imageSize) }));
+  const map = useCallback((arr: PicsumApiImage[]) =>
+    arr.map((im) => ({ id: im.id, url: buildPicsumUrl(im.id, imageSize, imageSize) })), [imageSize]);
 
   const loadNext = useCallback(async () => {
     if (inFlight.current || !hasMore) return;
